@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>A’dirt Lounge - Seoul Cafés Picks</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#f9f9f9; }
+    header { text-align: center; font-size: 24px; font-weight: bold; margin: 20px 0; }
+    main { display: flex; justify-content: center; }
+    #map { width: 90%; height: 600px; border-radius: 12px; }
+
+    /* 팝업 이미지 통일 */
+    .leaflet-popup-content img {
+      width: 100%;
+      max-height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+
+    /* 팝업 내부 링크 */
+    .leaflet-popup-content a {
+      display: inline-block;
+      margin-top: 4px;
+      color: #0077cc;
+      text-decoration: none;
+    }
+    .leaflet-popup-content a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>A’dirt Lounge - Seoul Cafés Picks for Talking & Chilling</header>
+  <main>
+    <div id="map"></div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([37.5665, 126.9780], 12);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    const cafes = [
+      {name: "Keid", tag:["study&work"], lat:37.5890, lng:127.0165, addr:"Seoul Seongbuk-gu Seongbuk-dong 58-23", naver:"https://naver.me/xS1vYq3Z", img:"images/keid.jpg"},
+      {name: "SEOHWA COFFEE", tag:[], lat:37.5731, lng:126.9865, addr:"Seoul Jongno-gu 4(sa)-ga 140-9", naver:"https://naver.me/58jMq7Pd", img:"https://via.placeholder.com/300x200?text=SEOHWA+COFFEE"},
+      {name: "ONEINAMILLION", tag:[], lat:37.5369, lng:127.0020, addr:"Seoul Yongsan-gu Hannam-dong 684-62", naver:"https://naver.me/546BKZRh", img:"https://via.placeholder.com/300x200?text=ONEINAMILLION"},
+      {name: "Midst of Flow", tag:[], lat:37.5353, lng:126.9950, addr:"Seoul Yongsan-gu Garwol-dong 52-4", naver:"https://naver.me/5JGTq7FM", img:"https://via.placeholder.com/300x200?text=Midst+of+Flow"},
+      {name: "umoae", tag:[], lat:37.5341, lng:126.9935, addr:"Seoul Yongsan-gu Namyeong-dong 41-1", naver:"https://naver.me/5YSgouPZ", img:"https://via.placeholder.com/300x200?text=umoae"},
+      {name: "NAMYEONG PUBLISHER", tag:[], lat:37.5335, lng:126.9920, addr:"Seoul Yongsan-gu Namyeong-dong 92-2", naver:"https://naver.me/xafkTKoA", img:"https://via.placeholder.com/300x200?text=NAMYEONG+PUBLISHER"},
+      {name: "berci", tag:[], lat:37.5347, lng:126.9915, addr:"Seoul Yongsan-gu Seogye-dong 236-12", naver:"https://naver.me/5SSPKoJE", img:"https://via.placeholder.com/300x200?text=berci"},
+      {name: "TAHOECOFFEE", tag:[], lat:37.5400, lng:126.9465, addr:"Seoul Mapo-gu Ahyeon-dong 330-6", naver:"https://naver.me/xv6YCPea", img:"https://via.placeholder.com/300x200?text=TAHOECOFFEE"},
+      {name: "TianGpang Ohuui Black Tea", tag:[], lat:37.5790, lng:126.9450, addr:"Seoul Seodaemun-gu Daehyeon-dong 54-4", naver:"https://naver.me/xenoFDBa", img:"https://via.placeholder.com/300x200?text=TianGpang+Ohuui+Black+Tea"},
+      {name: "veganique", tag:[], lat:37.5795, lng:126.9440, addr:"Seoul Seodaemun-gu Daehyeon-dong 34-21", naver:"https://naver.me/x7jUeTku", img:"https://via.placeholder.com/300x200?text=veganique"},
+      {name: "cafe.seasonsori", tag:[], lat:37.5805, lng:126.9455, addr:"Seoul Seodaemun-gu Daehyeon-dong 90-13", naver:"https://naver.me/xjUDYkJK", img:"https://via.placeholder.com/300x200?text=cafe.seasonsori"},
+      {name: "MY SECRET MATE", tag:[], lat:37.5820, lng:126.9430, addr:"Seoul Seodaemun-gu Changcheon-dong 5-62", naver:"https://naver.me/F4LGW36P", img:"https://via.placeholder.com/300x200?text=MY+SECRET+MATE"},
+      {name: "TimMary Sinchon", tag:[], lat:37.5835, lng:126.9425, addr:"Seoul Seodaemun-gu Changcheon-dong 52-26", naver:"https://naver.me/5sGVuhTx", img:"https://via.placeholder.com/300x200?text=TimMary+Sinchon"},
+      {name: "Colorado Project", tag:[], lat:37.5485, lng:126.9385, addr:"Seoul Mapo-gu Daeheung-dong 35-2", naver:"https://naver.me/5mhKvFiP", img:"https://via.placeholder.com/300x200?text=Colorado+Project"},
+      {name: "ehbd", tag:[], lat:37.5550, lng:126.9275, addr:"Seoul Mapo-gu Yeonnam-dong 227-2", naver:"https://naver.me/G4GPdjyT", img:"https://via.placeholder.com/300x200?text=ehbd"},
+      {name: "sweettweak LC&GF", tag:[], lat:37.5560, lng:126.9260, addr:"Seoul Mapo-gu Yeonnam-dong 223-44", naver:"https://naver.me/GA8IrjmC", img:"https://via.placeholder.com/300x200?text=sweettweak+LC&GF"},
+      {name: "Bake Shop Havet", tag:[], lat:37.5620, lng:126.9185, addr:"Seoul Mapo-gu Mangwon-dong 57-108", naver:"https://naver.me/G5PlkWBv", img:"https://via.placeholder.com/300x200?text=Bake+Shop+Havet"},
+      {name: "COFFEE NISHE", tag:[], lat:37.4815, lng:126.9320, addr:"Seoul Gwanak-gu Sillim-dong 518-18", naver:"https://naver.me/5V8FxJxL", img:"https://via.placeholder.com/300x200?text=COFFEE+NISHE"},
+      {name: "veganmama", tag:[], lat:37.4775, lng:126.9370, addr:"Seoul Gwanak-gu Bongcheon-dong 871-74", naver:"https://naver.me/F8ualJzR", img:"https://via.placeholder.com/300x200?text=veganmama"},
+      {name: "HyggeLife", tag:[], lat:37.4845, lng:126.9485, addr:"Seoul Gwanak-gu Namhyeon-dong 1066-3", naver:"https://naver.me/GDLsQT6D", img:"https://via.placeholder.com/300x200?text=HyggeLife"},
+      {name: "cafe Turtle", tag:[], lat:37.4800, lng:127.0100, addr:"Seoul Seocho-gu Bangbae-dong 454-2", naver:"https://naver.me/5noGh6HU", img:"https://via.placeholder.com/300x200?text=cafe+Turtle"},
+      {name: "LOWIDE APGUJEONG", tag:[], lat:37.5240, lng:127.0280, addr:"Seoul Gangnam-gu Sinsa-dong 574-1", naver:"https://naver.me/5UTzVXd9", img:"https://via.placeholder.com/300x200?text=LOWIDE+APGUJEONG"},
+      {name: "ZENZEN", tag:[], lat:37.5440, lng:127.0365, addr:"Seoul Seongdong-gu 2(i)-ga 273-61", naver:"https://naver.me/FBaqM0yN", img:"https://via.placeholder.com/300x200?text=ZENZEN"},
+      {name: "Brownpot Bakery/Cafe", tag:[], lat:37.5565, lng:127.0310, addr:"Seoul Seongdong-gu Haengdang-dong 286-19", naver:"https://naver.me/5yWzhcGZ", img:"https://via.placeholder.com/300x200?text=Brownpot+Bakery/Cafe"},
+      {name: "cafe138seongbukdong fruits", tag:[], lat:37.5930, lng:127.0150, addr:"Seoul Seongbuk-gu 4(sa)-ga 138", naver:"https://naver.me/GXgwFmvm", img:"https://via.placeholder.com/300x200?text=cafe138seongbukdong+fruits"}
+    ];
+
+    cafes.forEach(cafe => {
+      const marker = L.marker([cafe.lat, cafe.lng]).addTo(map);
+      marker.bindPopup(`
+        <b>${cafe.name}</b><br>
+        <img src="${cafe.img}" alt="${cafe.name}"><br>
+        ${cafe.addr}<br>
+        <a href="${cafe.naver}" target="_blank">네이버 지도 보기</a>
+      `);
+    });
+  </script>
+</body>
+</html>
